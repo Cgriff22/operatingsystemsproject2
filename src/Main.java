@@ -1,6 +1,14 @@
-public class Main {
-    public static void main(String[] args){
-        ReadFile fileReader = new ReadFile();
-        fileReader.readProcesses();
+class Main extends Thread {
+    int pid, burstTime;
+    public Main(int pid, int burstTime) {
+        this.pid = pid;
+        this.burstTime = burstTime;
+    }
+    public void run() {
+        System.out.println("Process " + pid + " started.");
+            try {
+                Thread.sleep(burstTime * 1000);
+            } catch (InterruptedException e) {}
+                System.out.println("Process " + pid + " finished.");
     }
 }
